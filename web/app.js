@@ -6,6 +6,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n, d = 1) => (n === null || n === undefined || Number.isNaN(+n)) ? "-" : (+n).toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const inr = (n) => "₹" + fmt(n, 0);
+const hm = (m) => (m >= 60 ? Math.floor(m / 60) + "h " : "") + (m % 60 ? (m % 60) + "m" : "");
 const delta = (v, unit, d) => v >= 0 ? `<b>${fmt(v, d)} ${unit}</b> saved` : `<b>${fmt(-v, d)} ${unit}</b> more`;
 const store = {
   get(k, d) { try { const v = localStorage.getItem("oc." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -263,11 +264,16 @@ function renderPlan() {
         <div class="setting"><small>Programme</small><b>${esc(L.programme)}</b></div>
         <div class="setting"><small>Temperature</small><b>${L.temp_c}°C</b> <small>max ${L.max_temp_c}°C</small></div>
         <div class="setting"><small>Spin</small><b>${L.spin_rpm} rpm</b></div>
-        <div class="setting"><small>Time</small><b>${cons ? Math.floor(cons.minutes / 60) + "h " + (cons.minutes % 60) + "m" : "n/a"}</b></div>
+        <div class="setting" title="${esc(L.time_note || "")}"><small>Time</small><b>${cons ? (L.load_fill_pct < 100 ? "≤ " : "") + hm(cons.minutes) : "n/a"}</b>${cons ? `<small>manual, full load</small>` : ""}</div>
         <div class="setting"><small>Detergent guide</small><b>${L.detergent_ml_guide} ml</b></div>
       </div>
+      <div class="fill"><small>Drum fill: ${L.garments.length} item(s) · ~${fmt(L.weight_kg)} kg of ${fmt(L.capacity_kg)} kg · <b>${L.load_fill_pct}%</b></small>
+        <div class="bar"><i style="width:${Math.max(2, L.load_fill_pct)}%"></i></div>
+        ${L.load_fill_pct < 100 ? `<small class="hint">⚖ ${esc(L.load_sensing.text)} <span class="src">(${esc(L.load_sensing.source)})</span></small>` : ""}</div>
       <div class="savings">${sav ? `<span>\u{1F4A7} ${delta(sav.litres, "L", 1)}</span><span>⚡ ${delta(sav.kwh, "kWh", 2)}</span><span>\u{1F4B0} ${money >= 0 ? inr(money) + " saved" : inr(-money) + " extra"}</span><small>vs ${esc(P.baseline.label)}${L.soil === "heavy" && sav.kwh < 0 ? " - heavy soiling needs the hotter wash" : ""}</small>`
         : `<small>${L.care_class === "regular" ? esc(L.consumption_source) : "Protective programme: the value here is preventing damage, not saving water."}</small>`}</div>
+      ${sav ? `<p class="hint">\u{1F4B0} How: ${fmt(sav.kwh, 2)} kWh × ₹${P.tariffs.inr_per_kwh}/kWh + ${fmt(sav.litres)} L × ₹${P.tariffs.inr_per_kl}/1000 L = ${inr(money)} per wash (stated tariffs; India avg electricity, Chennai water).</p>` : ""}
+      ${L.faster ? `<p class="hint">⏱ ${esc(L.time_note)} Need it sooner? <b>${esc(L.faster.programme)} ${L.faster.temp_c}°C · ${hm(L.faster.consumption.minutes)} · ${fmt(L.faster.consumption.kwh, 2)} kWh · ${fmt(L.faster.consumption.litres)} L</b>${L.faster.needs_light_soil ? " - for lightly soiled clothes: tap <b>light</b> above" : ""}.</p>` : (cons && L.time_note ? `<p class="hint">⏱ ${esc(L.time_note)}</p>` : "")}
       <div class="row gap wrap"><button class="btn primary" data-start="${i}">▶ Start on machine</button>
         ${L.damage_prevented ? `<span class="chip bad">\u{1F6E1} protection active - LED will show red</span>` : `<span class="chip ok">eco-safe - LED green</span>`}</div>
       <details ${i === 0 ? "open" : ""}><summary>Why these settings (${L.rules.length})</summary><ul class="why">${rules}</ul></details>

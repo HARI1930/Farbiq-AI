@@ -84,6 +84,36 @@ def choose_programme(kb: Knowledge, model_id: str, care_class: str, families: se
     return {"programme": prog, "temp_c": temp, "rpm": rpm, "consumption": cons}
 
 
+def faster_option(kb: Knowledge, model_id: str, care_class: str, families: set[str], cap: int,
+                  soil: str, weight_kg: float, chosen: dict) -> dict | None:
+    """Shortest safe programme with published consumption, if it is clearly quicker than the plan.
+
+    Bosch durations are the manual's rated-load figures, and eco Cottons cycles are long by design
+    (low temperature, long soak). This offers the quicker alternative from the same manual instead
+    of inventing shorter times. Never offered for heavy soiling (that needs the hotter wash).
+    """
+    cons = chosen.get("consumption")
+    if soil == "heavy" or not cons:
+        return None
+    best = None
+    for level in dict.fromkeys((soil, "light")):
+        for prog in kb.model(model_id)["programmes"]:
+            if care_class not in prog["care_classes"] or prog["max_load_kg"] < weight_kg:
+                continue
+            if prog.get("light_soil_only") and level != "light":
+                continue
+            if prog["id"] in ("synthetics", "easy_care") and not families <= {"synthetic"}:
+                continue
+            temp = _run_temp(prog, cap, level)
+            c = kb.consumption(model_id, prog["id"], temp) if temp is not None else None
+            if c and (best is None or c["minutes"] < best["consumption"]["minutes"]):
+                best = {"programme_id": prog["id"], "programme": prog["name"], "temp_c": temp,
+                        "consumption": c, "needs_light_soil": level == "light" and soil != "light"}
+    if best and best["consumption"]["minutes"] <= cons["minutes"] - 30:
+        return best
+    return None
+
+
 def _split_runs(items: list[dict], capacity: float, kb: Knowledge) -> list[list[dict]]:
     runs, current, weight = [], [], 0.0
     for g in sorted(items, key=lambda g: -garment_weight(kb, g)):
@@ -204,6 +234,17 @@ def plan(kb: Knowledge, garments: list[dict], model_id: str, water: str = "soft_
             "consumption_source": f"{model['manual']} {model['pages']['consumption']}" if cons else
                                   "Not published in the manual for this programme - no savings claimed",
             "savings": savings,
+            "time_note": (f"Manual figure at the full rated load ({prog['max_load_kg']:g} kg). "
+                          "Bosch eco cycles run long on purpose: a lower temperature needs a longer wash to clean."
+                          if cons else ""),
+            "capacity_kg": prog["max_load_kg"] * n_runs,
+            "load_fill_pct":min(100, round(weight / (prog["max_load_kg"] * n_runs) * 100)),
+            "load_sensing": {
+                "text": "Depending on the type of fabric and the load, the machine's automatic load sensing adjusts "
+                        "water and programme duration, so a part load finishes sooner. The exact time shows on the "
+                        "machine's display once it has sensed the load.",
+                "source": f"{model_id} manual {model['pages'].get('load_sensing', '')}".strip()},
+            "faster": faster_option(kb, model_id, care_class, families, cap, level, weight, choice),
             "detergent_ml_guide": idos[{"light": "light", "normal": "normal", "heavy": "heavy"}[level]],
             "detergent_note": "Guide only: example dosage printed in WAW28620AU manual p.45. Follow your detergent's label.",
             "damage_prevented": any(protected(lim) for _, lim in members),

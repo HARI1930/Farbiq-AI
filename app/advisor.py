@@ -24,7 +24,10 @@ Hard rules:
 2. Only quote Bosch programme numbers (kWh, litres, minutes, load limits) that appear in CONTEXT, and say which manual they come from. If a number is not in CONTEXT, say the manual does not publish it. When you cite guidance, copy its "source" text exactly (e.g. "WAW28620AU manual p.28") - never attach it to a different manual.
 3. Stain and fabric care beyond the manual is general care practice - say so.
 4. If the user describes a new garment or stain, tell them to add or edit it in the Wardrobe so the plan updates.
-5. Use the user's language (English, Hindi or Hinglish) if they write in it.
+5. Detergent: always give a concrete amount. Use the load's "detergent_ml" from SAFETY PLAN (it already matches the soil level and water hardness), e.g. "About 75 ml for this load". Mention that this is the example dosing printed in WAW28620AU manual p.45 and that the detergent's own label wins. For wool/silk say to use a wool or delicates detergent. Never answer only "the manual does not publish it".
+6. Drying and ironing: use each garment's "after_wash" advice from SAFETY PLAN first (it comes from the care label or the care policy); then add general care practice and say so.
+7. Wash time: "minutes" is the manual's figure at full rated load. If asked why it is long, explain that Bosch eco cycles wash cooler for longer, and offer the load's "faster_option" if there is one.
+8. Use the user's language (English, Hindi or Hinglish) if they write in it.
 Never invent accuracy or savings figures."""
 
 
@@ -35,6 +38,7 @@ def _compact_context(kb: Knowledge, model_id: str, garments: list[dict], plan: d
                    "programmes": [{k: p.get(k) for k in ("name", "max_temp_c", "max_rpm", "max_load_kg", "suits", "consumption")}
                                   for p in model["programmes"]]},
         "manual_guidance": kb.manual["manual_guidance"],
+        "detergent_dosing_ml": {k: v for k, v in kb.manual["idos_example_ml"].items()},
         "garments": [],
     }
     for g in garments:
@@ -46,8 +50,14 @@ def _compact_context(kb: Knowledge, model_id: str, garments: list[dict], plan: d
     if plan:
         ctx["safety_plan"] = [{"load": ld["name"], "programme": ld["programme"], "temp_c": ld["temp_c"],
                                "spin_rpm": ld["spin_rpm"], "max_temp_c": ld["max_temp_c"], "max_rpm": ld["max_rpm"],
-                               "garments": [g["name"] for g in ld["garments"]], "savings_vs_baseline": ld["savings"]}
+                               "soil": ld.get("soil"), "minutes": (ld.get("consumption") or {}).get("minutes"),
+                               "detergent_ml": ld.get("detergent_ml_guide"), "detergent_note": ld.get("detergent_note"),
+                               "faster_option": ld.get("faster"),
+                               "garments": [g["name"] for g in ld["garments"]], "savings_vs_baseline": ld["savings"],
+                               "after_wash": {g["name"]: {k: v.get("text") for k, v in (g.get("after_wash") or {}).items()
+                                                          if isinstance(v, dict)} for g in ld["garments"]}}
                               for ld in plan.get("loads", [])]
+        ctx["water_hardness"] = plan.get("water")
         ctx["baseline"] = plan.get("baseline", {}).get("label")
     if device:
         t = device.get("telemetry") or {}
@@ -130,9 +140,18 @@ class Advisor:
                 return " ".join(f"{p['load']}: {p['programme']} at {p['temp_c']}°C (max allowed {p['max_temp_c']}°C)."
                                 for p in plan) + " " + cite("soiling")
             return cite("soiling")
+        if any(w in q for w in ("detergent", "dose", "i-dos", "idos", "how much")) and plan:
+            return ("; ".join(f"{p['load']}: about {p['detergent_ml']} ml ({p['soil']} soiling)" for p in plan) +
+                    ". This is the example dosing printed in the WAW28620AU manual (p.45), matched to your soiling and "
+                    "water hardness. Your detergent's own label wins; use a wool/delicates detergent for wool and silk.")
         if any(w in q for w in ("detergent", "dose", "i-dos", "idos", "how much")):
             return ("Example dosing printed in the WAW28620AU manual (p.45) for soft/medium water: light 55 ml, normal 75 ml, "
                     "heavy 120 ml, very heavy 160 ml. Hard water: 75 / 95 / 150 / 180 ml. Follow your detergent's own label.")
+        if any(w in q for w in ("dry", "iron", "tumble")) and plan:
+            lines = [f"- {name}: " + " ".join(v for v in aw.values() if v)
+                     for p in plan for name, aw in p["after_wash"].items() if any(aw.values())]
+            if lines:
+                return "Drying and ironing for your clothes:\n" + "\n".join(lines)
         if any(w in q for w in ("dry", "iron", "tumble")):
             return "Check each garment's care label. Fabriq AI shows drying and ironing advice per garment in the plan, taken from the label when it was scanned."
         if any(w in q for w in ("save", "saving", "energy", "water", "bill", "cost")):

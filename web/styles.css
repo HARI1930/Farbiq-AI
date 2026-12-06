@@ -110,6 +110,9 @@ main { max-width: 1180px; margin: 0 auto; padding: 16px; }
 .load-head h3 { font-size: 1.08rem; margin: 0; } .settings { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 .setting { background: var(--chip); border-radius: 10px; padding: 7px 11px; } .setting small { display: block; font-size: .7rem; }
 .setting b { font-size: 1.05rem; }
+.fill { margin: 4px 0 8px; }
+.fill .bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 4px 0; }
+.fill .bar i { display: block; height: 100%; background: var(--brand); }
 .savings { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; margin: 6px 0 10px; }
 .why { margin: 8px 0 0; padding: 0; list-style: none; } .why li { padding: 7px 0; border-top: 1px dashed var(--line); font-size: .9rem; }
 .why li b { margin-right: 4px; } .why .src { display: block; color: var(--muted); font-size: .75rem; }

@@ -6,7 +6,7 @@
       "manual": "9001801182_B.pdf",
       "rated_load_kg": 10.0,
       "max_spin_rpm": 1400,
-      "pages": {"programmes": "pp.25-28", "consumption": "p.56"},
+      "pages": {"programmes": "pp.25-28", "consumption": "p.56", "load_sensing": "p.11"},
       "programmes": [
         {"id": "cottons", "name": "Cottons", "care_classes": ["regular"], "max_temp_c": 90, "max_rpm": 1400, "max_load_kg": 10.0,
          "suits": "Hard-wearing cotton, linen or blended fabrics",
@@ -38,7 +38,7 @@
       "manual": "9001928468_A.pdf",
       "rated_load_kg": 11.0,
       "max_spin_rpm": 1400,
-      "pages": {"programmes": "pp.25-28", "consumption": "p.49"},
+      "pages": {"programmes": "pp.25-28", "consumption": "p.49", "load_sensing": "p.11"},
       "programmes": [
         {"id": "cottons", "name": "Cottons", "care_classes": ["regular"], "max_temp_c": 90, "max_rpm": 1400, "max_load_kg": 11.0,
          "suits": "Hard-wearing cotton, linen or blended fabrics",
@@ -71,7 +71,7 @@
       "manual": "9001290436_D.pdf",
       "rated_load_kg": 9.0,
       "max_spin_rpm": 1400,
-      "pages": {"programmes": "pp.30-33", "consumption": "p.57", "idos_example": "p.45", "laundry_prep": "p.28", "standby_power": "p.57"},
+      "pages": {"programmes": "pp.30-33", "consumption": "p.57", "idos_example": "p.45", "laundry_prep": "p.28", "standby_power": "p.57", "load_sensing": "p.48"},
       "duration_note": "This manual prints durations with fraction symbols (e.g. '3 1/4 h'); they were read from the PDF and rounded to minutes.",
       "programmes": [
         {"id": "cottons", "name": "Cottons", "care_classes": ["regular"], "max_temp_c": 90, "max_rpm": 1400, "max_load_kg": 9.0,

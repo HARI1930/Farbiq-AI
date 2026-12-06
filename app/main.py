@@ -303,7 +303,9 @@ def create_app() -> FastAPI:
             raise HTTPException(400, "load must come from /api/plan")
         if rpm > int(ld.get("max_rpm", rpm)) or temp > int(ld.get("max_temp_c", temp)):
             raise HTTPException(400, "settings exceed the load's safety limits")
-        seconds = max(DEMO_MIN_S, min(DEMO_MAX_S, round(minutes * DEMO_SECONDS_PER_MINUTE)))
+        # twin only: mimic Bosch load sensing (part loads finish sooner). The real time is set by the machine.
+        fill = max(0, min(100, int(ld.get("load_fill_pct") or 100))) / 100
+        seconds = max(DEMO_MIN_S, min(DEMO_MAX_S, round(minutes * DEMO_SECONDS_PER_MINUTE * (0.5 + 0.5 * fill))))
         args = {"programme": ld.get("programme", ""), "temp_c": temp, "rpm": rpm, "seconds": seconds,
                 "damage_prevented": bool(ld.get("damage_prevented")),
                 "led": "red" if ld.get("damage_prevented") else "green", "load": ld.get("name", "")}
