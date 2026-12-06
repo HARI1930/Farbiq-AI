@@ -21,3 +21,5 @@ services:
         sync: false
       - key: DEVICE_TOKEN
         sync: false
+      - key: DATABASE_URL         # Neon Postgres connection string: keeps wardrobe + wash history across restarts
+        sync: false

@@ -182,7 +182,7 @@ dialog::backdrop { background: rgba(3,8,12,.65); backdrop-filter: blur(3px); }
 @media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } }
 dialog.cam video { width: 100%; max-height: 60vh; background: #000; border-radius: 12px; display: block; }
 .ai-read { background: var(--chip); border-radius: 12px; padding: 10px 12px; font-size: .86rem; } .ai-read:empty { display: none; }
-.dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.dlg-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .settings-dlg label, #settingsDlg > label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
 .share { display: flex; gap: 14px; align-items: center; background: var(--chip); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
 .share p { font-size: .85rem; color: var(--muted); margin: 4px 0; } .share code { font-size: .8rem; word-break: break-all; }

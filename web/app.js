@@ -184,11 +184,16 @@ function openGarment(g, prefill = {}, scan = null) {
   }
   $("#gAi").innerHTML = ai;
   $("#gDelete").hidden = !g;
+  $("#gCancel").textContent = g ? "Cancel" : "Discard";
+  $("#gSave").textContent = g ? "Save changes" : "\u{1F4CC} Save to my wardrobe";
+  $("#gKeep").textContent = g ? "Changes are saved permanently. Delete removes it from your wardrobe for good."
+    : (S.cfg.storage === "cloud database" ? "Saved permanently in the cloud with its photo - it stays after restarts and on every device. "
+                                          : "Saved in your wardrobe with its photo. ") + "Discard if this was only a one-off check.";
   $("#garmentDlg").showModal();
 }
-$("#gCancel").onclick = () => $("#garmentDlg").close();
+$("#gCancel").onclick = () => { $("#garmentDlg").close(); if (!S.editing) toast("Discarded - nothing was saved"); };
 $("#gDelete").onclick = async () => {
-  if (!S.editing || !confirm("Delete this garment from your wardrobe?")) return;
+  if (!S.editing || !confirm("Delete this garment from your wardrobe permanently?")) return;
   await api(`/api/garments/${encodeURIComponent(S.editing)}`, { method: "DELETE" });
   S.selected.delete(S.editing); $("#garmentDlg").close(); toast("Deleted"); loadGarments();
 };
@@ -206,7 +211,7 @@ $("#garmentForm").addEventListener("submit", async (e) => {
                         : await api("/api/garments", { json: body });
     $("#garmentDlg").close();
     S.selected.add(r.garment.id); store.set("selected", [...S.selected]);
-    toast(S.editing ? "Saved" : "Added to wardrobe and selected");
+    toast(S.editing ? "Saved" : "\u{1F4CC} Saved to your wardrobe - and selected");
     await loadGarments();
     if (S.plan) makePlan(true);
   } catch (err) { toast(err.message, true); }

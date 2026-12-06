@@ -43,6 +43,7 @@ class Settings:
     data_dir: Path
     web_dir: Path
     db_path: Path
+    database_url: str              # Neon Postgres in the cloud ("" = local SQLite file)
     gemini_api_key: str
     gemini_models: tuple[str, ...]
     gemini_timeout_s: float
@@ -68,6 +69,7 @@ def get_settings() -> Settings:
         data_dir=ROOT / "data",
         web_dir=ROOT / "web",
         db_path=Path(_get("DB_PATH", str(ROOT / "fabriq.db"))),
+        database_url=_get("DATABASE_URL"),
         gemini_api_key=_get("GEMINI_API_KEY"),
         gemini_models=tuple(dict.fromkeys(models)),
         gemini_timeout_s=_float("GEMINI_TIMEOUT_S", 20.0),

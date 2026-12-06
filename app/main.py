@@ -23,7 +23,7 @@ from .impact import history_totals, money, project
 from .knowledge import get_knowledge, load_json
 from .planner import plan as make_plan
 from .rules import garment_limits
-from .store import Wardrobe
+from .store import CloudError, NeonWardrobe, Wardrobe
 from .vision import CATEGORIES, VisionService
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s")
@@ -101,7 +101,16 @@ def create_app() -> FastAPI:
     samples_dir = cfg.web_dir / "samples"
     vision = VisionService(ai, kb, cfg.data_dir, samples_dir)
     advisor = Advisor(ai, kb)
-    wardrobe = Wardrobe(cfg.db_path)
+    storage = "local file"
+    if cfg.database_url:
+        try:
+            wardrobe = NeonWardrobe(cfg.database_url)
+            storage = "cloud database"
+        except CloudError as e:                 # never let a database hiccup stop the demo
+            log.warning("Cloud database not used (%s) - falling back to the local file", e)
+            wardrobe = Wardrobe(cfg.db_path)
+    else:
+        wardrobe = Wardrobe(cfg.db_path)
     hub = DeviceHub(cfg.nodemcu_ip, cfg.serial_port, cfg.baud_rate)
 
     def seed_demo() -> int:
@@ -171,12 +180,13 @@ def create_app() -> FastAPI:
     @app.get("/api/health")
     def health():
         return {"status": "ok", "version": __version__, "ai": ai.available, "ai_error": ai.last_error[:200],
-                "garments": wardrobe.count(), "device": {"online": hub.snapshot()["online"], "path": hub.active_path()}}
+                "garments": wardrobe.count(), "storage": storage, "device": {"online": hub.snapshot()["online"], "path": hub.active_path()}}
 
     @app.get("/api/config")
     def config(request: Request):
         return {
             "version": __version__,
+            "storage": storage,
             "models": [{"id": k, "name": v["name"], "manual": v["manual"], "max_spin_rpm": v["max_spin_rpm"],
                         "programmes": v["programmes"], "baselines": kb.baseline_options(k)} for k, v in kb.models.items()],
             "default_model": cfg.default_model,
@@ -371,6 +381,11 @@ def create_app() -> FastAPI:
                 await asyncio.sleep(0.25)
         return StreamingResponse(events(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.exception_handler(CloudError)
+    async def cloud_down(_: Request, exc: CloudError):
+        log.warning("cloud database: %s", exc)
+        return JSONResponse({"detail": "Could not save to the cloud database right now - please try again."}, status_code=503)
 
     @app.exception_handler(Exception)
     async def unhandled(_: Request, exc: Exception):
