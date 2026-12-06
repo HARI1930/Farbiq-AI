@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ThreadSafe - AI laundry care</title>
+<meta name="description" content="Photograph clothes once, get a safe Bosch wash plan, see the water and energy you save, and control the washer live.">
+<meta name="theme-color" content="#0a1016">
+<script>try{var t=JSON.parse(localStorage.getItem("oc.theme")||"null");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/static/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ThreadSafe">
+<link rel="stylesheet" href="/static/styles.css?v=2.1.1">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="/static/icons/icon-192.png" alt="" width="34" height="34">
+    <div><b>ThreadSafe</b><small>AI laundry care · Bosch washer twin</small></div>
+  </div>
+  <div class="top-right">
+    <button class="pill" id="machinePill" title="Machine connection"><i class="dot"></i><span>Machine offline</span></button>
+    <button class="pill ai" id="aiPill" title="AI status"><span>AI</span></button>
+    <button class="icon-btn" id="settingsBtn" aria-label="Settings">&#9881;</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="wardrobe" class="on"><span>&#128085;</span>Wardrobe</button>
+  <button role="tab" data-tab="plan"><span>&#128203;</span>Wash plan</button>
+  <button role="tab" data-tab="machine"><span>&#127744;</span>Machine</button>
+  <button role="tab" data-tab="advisor"><span>&#128172;</span>Advisor</button>
+  <button role="tab" data-tab="impact"><span>&#127793;</span>Impact</button>
+</nav>
+
+<main>
+  <!-- WARDROBE -->
+  <section id="tab-wardrobe" class="tab on">
+    <div class="hero">
+      <div>
+        <h1>Your digital wardrobe</h1>
+        <p>Photograph a garment or its care label once. Next time, just tap it to build a load.</p>
+      </div>
+      <div class="add-row">
+        <button class="btn primary" id="camBtn">&#128247; Take photo</button>
+        <input type="file" accept="image/*" capture="environment" id="camInput" hidden>
+        <label class="btn"><input type="file" accept="image/*" id="fileInput" hidden>&#11014; Upload</label>
+        <button class="btn" id="typeBtn">&#9999; Type it</button>
+      </div>
+    </div>
+    <div class="samples"><small>Try a sample photo:</small><div id="samples"></div></div>
+    <div id="scanOut"></div>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search your wardrobe" aria-label="Search wardrobe">
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="selbar" id="selbar" hidden>
+      <span id="selCount">0 selected</span>
+      <button class="btn ghost small" id="clearSel">Clear</button>
+      <button class="btn primary" id="planBtn">Plan this wash &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="tab-plan" class="tab">
+    <div class="plan-controls card">
+      <label>Washer <select id="model"></select></label>
+      <label>Water <select id="water"><option value="soft_medium">Soft / medium</option><option value="hard">Hard / very hard</option></select></label>
+      <label>I usually wash on <select id="baseline"></select></label>
+      <button class="btn primary" id="replan">Update plan</button>
+    </div>
+    <div id="planOut"><div class="empty">Select garments in the Wardrobe, then tap <b>Plan this wash</b>.</div></div>
+  </section>
+
+  <!-- MACHINE -->
+  <section id="tab-machine" class="tab">
+    <div class="machine-layout">
+      <div class="card twin">
+        <div class="washer">
+          <div class="panel"><i class="led" id="twinLed"></i><span id="twinState">Offline</span><span id="twinTimer"></span></div>
+          <div class="door"><div class="drum" id="drum"><i></i><i></i><i></i></div></div>
+        </div>
+        <button class="estop" id="estop">&#9632; EMERGENCY STOP</button>
+        <div class="row gap">
+          <button class="btn" id="powerOn">Power on</button>
+          <button class="btn" id="powerOff">Power off (standby)</button>
+        </div>
+        <p class="hint" id="standbyHint"></p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3>Connection paths <small>tried in this order</small></h3>
+          <div class="paths" id="paths"></div>
+          <div class="row gap wrap">
+            <input id="comPort" placeholder="COM port, e.g. COM7" aria-label="COM port">
+            <button class="btn small" id="usbBtn">Connect USB</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Live from the board</h3>
+          <dl class="tele" id="tele"></dl>
+        </div>
+        <div class="card">
+          <h3>Event timeline <small>every command, path and confirmation</small></h3>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVISOR -->
+  <section id="tab-advisor" class="tab">
+    <div class="card chat">
+      <div class="chat-head">
+        <div><b>Care Advisor</b><small id="chatCtx">No garments selected</small></div>
+        <button class="btn ghost small" id="chatClear">New chat</button>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="quick" id="quick"></div>
+      <form class="chat-in" id="chatForm">
+        <input id="chatText" placeholder="Ask anything, e.g. can my silk saree go with the jeans?" autocomplete="off" aria-label="Message">
+        <button class="btn primary" id="chatSend">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="tab-impact" class="tab">
+    <div class="impact-top" id="impactTop"></div>
+    <div class="two">
+      <div class="card">
+        <h3>Your year with ThreadSafe <small>projection</small></h3>
+        <div class="row gap wrap">
+          <label>Washes / week <input type="number" id="wpw" min="1" max="30" value="4"></label>
+          <label>&#8377; per kWh <input type="number" id="tkwh" step="0.01"></label>
+          <label>&#8377; per 1000 L <input type="number" id="tkl" step="0.5"></label>
+        </div>
+        <div id="projection" class="projection"><div class="empty">Plan a wash to see the projection.</div></div>
+        <p class="hint" id="tariffSrc"></p>
+      </div>
+      <div class="card">
+        <h3>What ThreadSafe adds <small>vs. today's smart washers &amp; label apps</small></h3>
+        <table class="gap-table">
+          <thead><tr><th>Capability</th><th>Typical today</th><th>ThreadSafe</th></tr></thead>
+          <tbody>
+            <tr><td>Knows each garment (photo once, reuse)</td><td>Some label apps; one washer app</td><td>&#10003;</td></tr>
+            <tr><td>Stain-type safety limit <i>before</i> washing</td><td>Soil level only, or user picks stain</td><td>&#10003;</td></tr>
+            <tr><td>Warns about mixed loads (bleed, wool + cotton)</td><td>Rare / partial</td><td>&#10003; splits loads</td></tr>
+            <tr><td>Explains every setting with a source</td><td>No</td><td>&#10003;</td></tr>
+            <tr><td>kWh + litres saved vs <i>your</i> habit</td><td>Generic "up to" claims</td><td>&#10003; per wash</td></tr>
+            <tr><td>Extra hardware</td><td>Sensors in new machines</td><td>None: phone camera</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Based on public product pages checked 6 Dec 2026 - see docs/MARKET_GAP.md.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Wash log <small>cycles this app started and the board confirmed</small></h3>
+      <div id="washLog"></div>
+    </div>
+  </section>
+</main>
+
+<!-- dialogs -->
+<dialog id="garmentDlg" class="sheet">
+  <form method="dialog" id="garmentForm">
+    <h2 id="gTitle">Add garment</h2>
+    <div id="gAi" class="ai-read"></div>
+    <div class="form-grid">
+      <label class="full">Name <input name="name" required maxlength="80"></label>
+      <label>Type <select name="category"></select></label>
+      <label>Fabric <input name="fabric" placeholder="e.g. 100% cotton, merino wool"></label>
+      <label>Colour <input name="colour" placeholder="e.g. white, navy, light pink"></label>
+      <label>Stain <input name="stain" placeholder="none, blood, coffee, oil, mud..."></label>
+      <label>Care label max &deg;C <input name="label_max_temp_c" type="number" min="0" max="95" placeholder="unknown"></label>
+      <label>Tumble dry <select name="label_tumble_dry"><option value="">unknown</option><option value="no">Do not tumble</option><option value="low">Low heat</option><option value="normal">Normal heat</option></select></label>
+      <label>Iron <select name="label_iron"><option value="">unknown</option><option value="no">Do not iron</option><option value="low">Low (110&deg;C)</option><option value="medium">Medium (150&deg;C)</option><option value="high">High (200&deg;C)</option></select></label>
+      <label>Value &#8377; <input name="value_inr" type="number" min="0" placeholder="optional"></label>
+      <label class="check"><input type="checkbox" name="label_hand_wash"> Label says hand wash</label>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="gCancel">Cancel</button>
+      <button type="button" class="btn danger ghost" id="gDelete" hidden>Delete</button>
+      <button type="submit" class="btn primary" id="gSave">Save to wardrobe</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="camDlg" class="sheet cam">
+  <h2>Point the camera at the garment or its care label</h2>
+  <video id="camVideo" autoplay playsinline muted></video>
+  <p class="hint">Good light, whole garment (or the label close-up) in the frame.</p>
+  <div class="dlg-actions">
+    <button type="button" class="btn ghost" id="camCancel">Cancel</button>
+    <button type="button" class="btn" id="camSwitch" hidden>Switch camera</button>
+    <button type="button" class="btn primary" id="camShot">&#9673; Capture</button>
+  </div>
+</dialog>
+
+<dialog id="settingsDlg" class="sheet">
+  <h2>Settings</h2>
+  <div class="theme-row"><b>Appearance</b><div class="seg" id="themeSeg"><button data-theme="dark">Dark</button><button data-theme="light">Light</button></div></div>
+  <label>Control PIN <small>(needed to start or power the machine; Emergency Stop never needs it)</small>
+    <input id="pinInput" inputmode="numeric" maxlength="8" placeholder="4-digit PIN"></label>
+  <div class="share-warn" id="shareWarn" hidden></div>
+  <div class="share">
+    <div>
+      <b>Share this app</b>
+      <p>Judges scan this code with a phone camera, open the link, then use <i>Add to Home Screen</i> (phone) or <i>Install app</i> (Chrome/Edge) to install it.</p>
+      <code id="shareUrl"></code>
+    </div>
+    <div id="qr" class="qr"></div>
+  </div>
+  <div class="row gap wrap">
+    <button class="btn" id="installBtn" hidden>Install app</button>
+    <button class="btn" id="resetDemo">Reset demo wardrobe</button>
+  </div>
+  <p class="hint" id="aboutLine"></p>
+  <div class="dlg-actions"><button class="btn primary" id="settingsClose">Done</button></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="/static/app.js?v=2.1.1" defer></script>
+</body>
+</html>

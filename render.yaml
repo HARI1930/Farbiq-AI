@@ -1,0 +1,23 @@
+# Render.com free web service (plain Python, no Docker needed).
+# Render reads this when you choose New + > Blueprint. Secrets are entered in the Render dashboard, never here.
+services:
+  - type: web
+    name: threadsafe
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=*
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.5-flash,gemini-3.8-flash
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CONTROL_PIN
+        sync: false
+      - key: DEVICE_TOKEN
+        sync: false

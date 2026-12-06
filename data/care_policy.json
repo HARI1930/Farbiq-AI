@@ -1,0 +1,88 @@
+{
+  "_about": "ThreadSafe care policy. These are NOT Bosch specifications. They are conservative care-practice rules applied on top of the manual limits. Where a policy is stricter than the manual, it says so. The rules engine in app/rules.py applies them deterministically - the AI never sets temperature or spin.",
+
+  "fabric_families": {
+    "wool":      {"keywords": ["wool", "merino", "cashmere", "alpaca", "mohair", "angora", "llama", "lambswool", "pashmina"],
+                  "care_class": "wool", "max_temp_c": 30, "max_rpm": 600,
+                  "why": "Wool felts and shrinks with heat and agitation. Policy is stricter than the Wool programme limit (40 C / 800 rpm)."},
+    "silk":      {"keywords": ["silk", "satin", "chiffon", "georgette", "organza", "crepe de chine"],
+                  "care_class": "delicate", "max_temp_c": 30, "max_rpm": 600,
+                  "why": "Silk fibres weaken when hot and wet. Policy is stricter than the Delicates/Silk limit (40 C / 800 rpm)."},
+    "viscose":   {"keywords": ["viscose", "rayon", "modal", "lyocell", "tencel", "bamboo"],
+                  "care_class": "delicate", "max_temp_c": 30, "max_rpm": 800,
+                  "why": "Regenerated cellulose loses strength when wet and can shrink."},
+    "synthetic": {"keywords": ["polyester", "nylon", "polyamide", "acrylic", "elastane", "spandex", "lycra", "microfibre", "microfiber", "fleece"],
+                  "care_class": "regular", "max_temp_c": 40, "max_rpm": 1000,
+                  "why": "Hot washes and high spin set creases in synthetics. Matches the Synthetics programme spin limit (1000 rpm)."},
+    "denim":     {"keywords": ["denim", "jean"],
+                  "care_class": "regular", "max_temp_c": 40, "max_rpm": 1000,
+                  "why": "Keeps indigo dye from fading and bleeding."},
+    "linen":     {"keywords": ["linen", "flax"],
+                  "care_class": "regular", "max_temp_c": 40, "max_rpm": 1000,
+                  "why": "Linen creases heavily at high spin."},
+    "cotton":    {"keywords": ["cotton", "khadi", "terry", "muslin", "poplin", "jersey", "flannel", "canvas", "towel"],
+                  "care_class": "regular", "max_temp_c": 60, "max_rpm": 1400,
+                  "why": "Hard-wearing; the Cottons programme allows up to 90 C, policy caps at 60 C."},
+    "unknown":   {"keywords": [],
+                  "care_class": "delicate", "max_temp_c": 30, "max_rpm": 800,
+                  "why": "Fabric not recognised, so the gentlest common settings are used until you confirm it."}
+  },
+  "fabric_priority": ["wool", "silk", "viscose", "synthetic", "denim", "linen", "cotton"],
+  "coloured_cotton_max_temp_c": 40,
+  "coloured_cotton_why": "Coloured cotton fades above 40 C; the manual's colour detergent guidance allows up to 60 C, policy uses 40 C.",
+
+  "colour_groups": {
+    "white":  {"keywords": ["white", "off-white", "off white", "cream", "ivory", "ecru"], "wash_group": "light"},
+    "light":  {"keywords": ["pastel", "light", "beige", "baby", "lavender", "peach", "mint", "sky", "lemon", "nude", "grey melange"], "wash_group": "light"},
+    "bright": {"keywords": ["red", "orange", "yellow", "pink", "magenta", "fuchsia", "cyan", "turquoise", "bright", "neon", "coral", "mustard"], "wash_group": "dark"},
+    "dark":   {"keywords": ["black", "navy", "dark", "indigo", "denim", "blue", "green", "grey", "gray", "brown", "maroon", "burgundy", "purple", "olive", "charcoal", "khaki", "teal", "wine"], "wash_group": "dark"}
+  },
+  "colour_rules_note": "Unknown colours are treated as dark (they go with darks), because putting a dark item with whites is the costly mistake. 'Light' wins over the colour word (e.g. 'light blue' is light). Prints and multicolour count as dark.",
+
+  "stain_families": {
+    "protein": {"keywords": ["blood", "milk", "egg", "sweat", "baby food", "formula", "vomit", "urine", "dairy", "cream", "ice cream", "curd", "protein", "grass"],
+                "max_temp_c": 30,
+                "pretreat": ["Rinse from the back with COLD water as soon as possible.", "Dab with soapy water, do not rub (WAW28620AU manual p.28).", "Apply an enzyme (bio) detergent and leave 15-30 minutes."],
+                "why": "Heat sets protein stains into the fibre, so the wash is capped at 30 C."},
+    "tannin":  {"keywords": ["coffee", "tea", "wine", "juice", "fruit", "berry", "chai", "cola", "beer", "tannin"],
+                "max_temp_c": 40,
+                "pretreat": ["Blot excess, then rinse with cool water.", "Dab with soapy water, do not rub (WAW28620AU manual p.28).", "Pre-treat with liquid detergent before washing."],
+                "why": "Tannin stains can set with high heat; 40 C is the cap."},
+    "grease":  {"keywords": ["oil", "grease", "butter", "ghee", "curry", "makeup", "make-up", "lipstick", "cosmetic", "sauce", "food", "masala"],
+                "max_temp_c": 40,
+                "pretreat": ["Scrape off excess, do not rub it in.", "Work liquid detergent or dish soap into the stain and leave 15 minutes.", "Choose 'heavy' soiling so more detergent is dosed."],
+                "why": "Grease needs detergent and time more than heat; capped at 40 C to protect fabric and colour.",
+                "soil_bump": "heavy"},
+    "pigment": {"keywords": ["mud", "soil", "dirt", "clay", "ink", "turmeric", "haldi", "rust", "paint"],
+                "max_temp_c": 40,
+                "pretreat": ["Let mud dry, then brush off before washing.", "Dab with soapy water, do not rub (WAW28620AU manual p.28).", "Dried-in stains may need more than one wash (WAW28620AU manual p.28)."],
+                "why": "Particle and dye stains spread with heat; 40 C cap.",
+                "soil_bump": "heavy"}
+  },
+
+  "garment_weights_kg": {
+    "_about": "Typical dry weights used only to check the manual's programme load limits. Estimates, not Bosch data.",
+    "t-shirt": 0.15, "shirt": 0.25, "top": 0.2, "kurta": 0.3, "saree": 0.6, "dress": 0.35, "jeans": 0.65,
+    "trousers": 0.5, "shorts": 0.25, "sweater": 0.5, "jacket": 0.9, "towel": 0.5, "bedsheet": 0.7,
+    "scarf": 0.1, "socks": 0.05, "underwear": 0.05, "baby": 0.1, "other": 0.3
+  },
+
+  "care_label_symbols_iso3758": {
+    "_about": "Meaning of the standard laundry care symbols (ISO 3758). Used to explain drying and ironing advice taken from a garment's own care label.",
+    "tumble_dry": {"no": "Do not tumble dry", "low": "Tumble dry low heat (one dot)", "normal": "Tumble dry normal heat (two dots)"},
+    "iron": {"no": "Do not iron", "low": "Iron at max 110 C (one dot)", "medium": "Iron at max 150 C (two dots)", "high": "Iron at max 200 C (three dots)"},
+    "bleach": {"no": "Do not bleach", "oxygen_only": "Oxygen / non-chlorine bleach only", "any": "Any bleach allowed"},
+    "dry_clean": {"no": "Do not dry clean", "yes": "Can be professionally dry cleaned"}
+  },
+  "drying_defaults": {
+    "_about": "Shown only when the care label is unknown, clearly marked 'check the label'. General textile-care practice, not Bosch data.",
+    "wool": "Reshape and dry flat in the shade. Do not tumble dry or hang wet wool.",
+    "silk": "Roll in a towel to remove water, then dry flat in the shade. Do not tumble dry.",
+    "viscose": "Hang to dry in the shade; avoid tumble drying.",
+    "synthetic": "Hang to dry; synthetics dry quickly. Low heat only if the label allows tumbling.",
+    "denim": "Turn inside out and line dry in the shade to keep the colour.",
+    "linen": "Hang while slightly damp and iron damp for best results.",
+    "cotton": "Line dry; dry coloured cotton in the shade to reduce fading.",
+    "unknown": "Check the care label before drying."
+  }
+}

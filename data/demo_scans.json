@@ -1,0 +1,114 @@
+{
+ "_about": "Real Gemini answers for the sample photos, recorded once so the demo still works offline. Shown in the app as 'saved answer'.",
+ "scans": {
+  "image_1.jpg": {
+   "model": "gemini-3.5-flash-lite",
+   "recorded": "2026-12-06",
+   "seconds": 4.2,
+   "garment": {
+    "photo_type": "garment",
+    "name": "Blue high-neck shirt",
+    "category": "shirt",
+    "fabric": "unknown",
+    "colour": "blue",
+    "stain": "none",
+    "confidence": 0.5,
+    "unsure_about": [
+     "fabric"
+    ],
+    "observation": "The image shows a vibrant blue button-up shirt with a high neck, but the fabric composition is not visible without a care label."
+   }
+  },
+  "image_2.jpg": {
+   "model": "gemini-3.5-flash-lite",
+   "recorded": "2026-12-06",
+   "seconds": 3.23,
+   "garment": {
+    "photo_type": "garment",
+    "name": "Red t-shirt",
+    "category": "t-shirt",
+    "fabric": "unknown",
+    "colour": "red",
+    "stain": "none",
+    "confidence": 0.5,
+    "unsure_about": [
+     "fabric"
+    ],
+    "observation": "The image shows a plain red t-shirt hanging on a hanger, but the fabric composition is not visible without a care label."
+   }
+  },
+  "image_3.jpg": {
+   "model": "gemini-3.5-flash-lite",
+   "recorded": "2026-12-06",
+   "seconds": 6.39,
+   "garment": {
+    "photo_type": "garment",
+    "name": "Yellow t-shirt",
+    "category": "t-shirt",
+    "fabric": "unknown",
+    "colour": "yellow",
+    "stain": "none",
+    "confidence": 0.5,
+    "unsure_about": [
+     "fabric"
+    ],
+    "observation": "The image shows a plain yellow t-shirt with no visible care label or stains."
+   }
+  },
+  "image_4.jpg": {
+   "model": "gemini-3.5-flash-lite",
+   "recorded": "2026-12-06",
+   "seconds": 5.09,
+   "garment": {
+    "photo_type": "garment",
+    "name": "dark green long sleeve shirt",
+    "category": "shirt",
+    "fabric": "unknown",
+    "colour": "dark green",
+    "stain": "none",
+    "confidence": 0.5,
+    "unsure_about": [
+     "fabric"
+    ],
+    "observation": "The image shows a dark green button-down shirt, but the fabric composition is not visible from the exterior view."
+   }
+  },
+  "image_5.jpg": {
+   "model": "gemini-3.5-flash-lite",
+   "recorded": "2026-12-06",
+   "seconds": 2.15,
+   "garment": {
+    "photo_type": "garment",
+    "name": "Pink cotton shirt",
+    "category": "shirt",
+    "fabric": "cotton",
+    "colour": "pink",
+    "stain": "none",
+    "confidence": 0.8,
+    "unsure_about": [
+     "fabric exact blend"
+    ],
+    "observation": "The item is a long-sleeved button-down dress shirt in a light pink color, typical of a standard cotton fabric weave."
+   }
+  },
+  "image_6.jpg": {
+   "model": "gemini-3.5-flash-lite",
+   "recorded": "2026-12-06",
+   "seconds": 6.05,
+   "garment": {
+    "photo_type": "garment",
+    "name": "white fabric with handprints",
+    "category": "other",
+    "fabric": "cotton",
+    "colour": "white",
+    "stain": "blood",
+    "stain_location": "lower part",
+    "confidence": 0.7,
+    "unsure_about": [
+     "fabric exact composition"
+    ],
+    "observation": "The image shows a white rough-textured fabric hanging outdoors, marked with prominent red handprint stains."
+   }
+  }
+ }
+}

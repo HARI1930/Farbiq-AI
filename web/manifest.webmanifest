@@ -1,0 +1,21 @@
+{
+  "name": "ThreadSafe - AI laundry care",
+  "short_name": "ThreadSafe",
+  "description": "Photograph clothes once, get a safe Bosch wash plan, see the water and energy you save, and control the washer.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1016",
+  "theme_color": "#0a1016",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Scan a garment", "url": "/?tab=wardrobe&scan=1"},
+    {"name": "Machine", "url": "/?tab=machine"}
+  ]
+}

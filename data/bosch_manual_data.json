@@ -1,0 +1,117 @@
+{
+  "_about": "Every number in this file is copied from the Bosch user manuals in ../Manuals. Each programme records the manual and page it came from. Fields set to null are NOT published in the manual - the app must never invent them. Consumption values are the manual's approximate rated-load figures (IEC 60456); the manuals state real use varies with load, water hardness, inlet temperature and detergent.",
+  "models": {
+    "WGA254AXIN": {
+      "name": "Bosch Serie 6 front loader, 10 kg",
+      "manual": "9001801182_B.pdf",
+      "rated_load_kg": 10.0,
+      "max_spin_rpm": 1400,
+      "pages": {"programmes": "pp.25-28", "consumption": "p.56"},
+      "programmes": [
+        {"id": "cottons", "name": "Cottons", "care_classes": ["regular"], "max_temp_c": 90, "max_rpm": 1400, "max_load_kg": 10.0,
+         "suits": "Hard-wearing cotton, linen or blended fabrics",
+         "consumption": {"20": {"kwh": 0.350, "litres": 88.0, "minutes": 195}, "40": {"kwh": 1.200, "litres": 88.0, "minutes": 195}, "60": {"kwh": 1.450, "litres": 88.0, "minutes": 195}}},
+        {"id": "cottons_label_60", "name": "Cottons 60 Label (eco)", "care_classes": ["regular"], "max_temp_c": 60, "fixed_temp": true, "max_rpm": 1400, "max_load_kg": 10.0,
+         "suits": "Energy-saving programme for cotton/linen; temperature set automatically",
+         "consumption": {"60": {"kwh": 0.070, "litres": 80.0, "minutes": 286, "flag": "Printed as 0.070 kWh in the manual - looks like a misprint, so the app never uses it for savings."}}},
+        {"id": "synthetics", "name": "Synthetics", "care_classes": ["regular"], "max_temp_c": 60, "max_rpm": 1000, "max_load_kg": 4.0,
+         "suits": "Synthetic or blended fabrics",
+         "consumption": {"40": {"kwh": 0.770, "litres": 62.0, "minutes": 149}}},
+        {"id": "mix_load", "name": "Mix Load", "care_classes": ["regular"], "max_temp_c": 60, "max_rpm": 1400, "max_load_kg": 4.0,
+         "suits": "Cotton, linen, synthetic or blended fabrics; lightly soiled laundry",
+         "light_soil_only": true,
+         "consumption": {"40": {"kwh": 0.620, "litres": 42.0, "minutes": 60}}},
+        {"id": "delicates_silk", "name": "Delicates/Silk", "care_classes": ["delicate"], "max_temp_c": 40, "max_rpm": 800, "max_load_kg": 2.0,
+         "suits": "Delicate washable silk, viscose and synthetic items",
+         "consumption": {"30": {"kwh": 0.210, "litres": 36.0, "minutes": 39}}},
+        {"id": "wool", "name": "Wool", "care_classes": ["wool"], "max_temp_c": 40, "max_rpm": 800, "max_load_kg": 2.0,
+         "suits": "Hand- or machine-washable wool items; gentle drum movement with long pauses",
+         "consumption": {"30": {"kwh": 0.250, "litres": 48.0, "minutes": 40}}},
+        {"id": "quick_15_30", "name": "Quick 15/30 min", "care_classes": ["regular"], "max_temp_c": 40, "max_rpm": 1000, "max_load_kg": 4.0,
+         "suits": "Small, lightly soiled loads; about 30 minutes",
+         "light_soil_only": true,
+         "consumption": {}}
+      ]
+    },
+    "WGA264AXIN": {
+      "name": "Bosch Serie 6 front loader, 11 kg",
+      "manual": "9001928468_A.pdf",
+      "rated_load_kg": 11.0,
+      "max_spin_rpm": 1400,
+      "pages": {"programmes": "pp.25-28", "consumption": "p.49"},
+      "programmes": [
+        {"id": "cottons", "name": "Cottons", "care_classes": ["regular"], "max_temp_c": 90, "max_rpm": 1400, "max_load_kg": 11.0,
+         "suits": "Hard-wearing cotton, linen or blended fabrics",
+         "consumption": {"20": {"kwh": 0.350, "litres": 88.0, "minutes": 195}, "40": {"kwh": 1.200, "litres": 88.0, "minutes": 195}, "60": {"kwh": 1.450, "litres": 88.0, "minutes": 195}},
+         "note": "The consumption table in this manual lists a 10.0 kg test load."},
+        {"id": "cottons_label_60", "name": "Cottons 60 Label (eco)", "care_classes": ["regular"], "max_temp_c": 60, "fixed_temp": true, "max_rpm": 1400, "max_load_kg": 11.0,
+         "suits": "Energy-saving programme for cotton/linen; temperature set automatically",
+         "consumption": {"60": {"kwh": 0.070, "litres": 80.0, "minutes": 286, "flag": "Printed as 0.070 kWh in the manual - looks like a misprint, so the app never uses it for savings."}}},
+        {"id": "synthetics", "name": "Synthetics", "care_classes": ["regular"], "max_temp_c": 60, "max_rpm": 1000, "max_load_kg": 4.0,
+         "suits": "Synthetic or blended fabrics",
+         "consumption": {"40": {"kwh": 0.770, "litres": 62.0, "minutes": 149}}},
+        {"id": "mix_load", "name": "Mix Load", "care_classes": ["regular"], "max_temp_c": 60, "max_rpm": 1400, "max_load_kg": 4.0,
+         "suits": "Cotton, linen, synthetic or blended fabrics; lightly soiled laundry",
+         "light_soil_only": true,
+         "consumption": {"40": {"kwh": 0.620, "litres": 42.0, "minutes": 60}}},
+        {"id": "delicates_silk", "name": "Delicates/Silk", "care_classes": ["delicate"], "max_temp_c": 40, "max_rpm": 800, "max_load_kg": 2.0,
+         "suits": "Delicate washable silk, viscose and synthetic items",
+         "consumption": {"30": {"kwh": 0.210, "litres": 36.0, "minutes": 39}}},
+        {"id": "wool", "name": "Wool", "care_classes": ["wool"], "max_temp_c": 40, "max_rpm": 800, "max_load_kg": 2.0,
+         "suits": "Hand- or machine-washable wool items",
+         "consumption": {"30": {"kwh": 0.250, "litres": 48.0, "minutes": 40}}},
+        {"id": "quick_15_30", "name": "Quick 15/30 min", "care_classes": ["regular"], "max_temp_c": 40, "max_rpm": 1000, "max_load_kg": 4.0,
+         "suits": "Small, lightly soiled loads; about 30 minutes",
+         "light_soil_only": true,
+         "consumption": {}}
+      ]
+    },
+    "WAW28620AU": {
+      "name": "Bosch Serie 8 front loader, 9 kg",
+      "manual": "9001290436_D.pdf",
+      "rated_load_kg": 9.0,
+      "max_spin_rpm": 1400,
+      "pages": {"programmes": "pp.30-33", "consumption": "p.57", "idos_example": "p.45", "laundry_prep": "p.28", "standby_power": "p.57"},
+      "duration_note": "This manual prints durations with fraction symbols (e.g. '3 1/4 h'); they were read from the PDF and rounded to minutes.",
+      "programmes": [
+        {"id": "cottons", "name": "Cottons", "care_classes": ["regular"], "max_temp_c": 90, "max_rpm": 1400, "max_load_kg": 9.0,
+         "suits": "Hard-wearing cotton or linen",
+         "consumption": {"20": {"kwh": 0.35, "litres": 70.0, "minutes": 195}, "40": {"kwh": 1.25, "litres": 70.0, "minutes": 210}, "60": {"kwh": 1.20, "litres": 70.0, "minutes": 180}}},
+        {"id": "cottons_60_ecoperfect", "name": "Cottons 60 EcoPerfect + Rinse Plus", "care_classes": ["regular"], "max_temp_c": 60, "fixed_temp": true, "max_rpm": 1400, "max_load_kg": 9.0,
+         "suits": "Normally soiled cotton; the manual recommends it for a normally soiled load",
+         "consumption": {"60": {"kwh": 0.73, "litres": 77.0, "minutes": 345}}},
+        {"id": "easy_care", "name": "Easy Care", "care_classes": ["regular"], "max_temp_c": 60, "max_rpm": 1200, "max_load_kg": 4.0,
+         "suits": "Synthetic or blended fabrics",
+         "consumption": {"40": {"kwh": 0.80, "litres": 65.0, "minutes": 120}}},
+        {"id": "mix_load", "name": "Mix", "care_classes": ["regular"], "max_temp_c": 40, "max_rpm": 1400, "max_load_kg": 4.0,
+         "suits": "Mixed load of cottons and synthetics",
+         "consumption": {"40": {"kwh": 0.60, "litres": 45.0, "minutes": 60}}},
+        {"id": "delicates_silk", "name": "Delicates/Silk", "care_classes": ["delicate"], "max_temp_c": 40, "max_rpm": 800, "max_load_kg": 2.0,
+         "suits": "Delicate washable fabrics, e.g. silk, satin, synthetic fibres",
+         "consumption": {"30": {"kwh": 0.25, "litres": 35.0, "minutes": 45}}},
+        {"id": "wool", "name": "Wool", "care_classes": ["wool"], "max_temp_c": 40, "max_rpm": 800, "max_load_kg": 2.0,
+         "suits": "Hand- or machine-washable wool (angora, alpaca, llama, sheep)",
+         "consumption": {"30": {"kwh": 0.20, "litres": 36.0, "minutes": 45}}}
+      ]
+    }
+  },
+  "idos_example_ml": {
+    "_source": "WAW28620AU manual p.45 - printed there as 'an example of detergent dosages on a packaging label', not a Bosch rule. Shown to users as a guide only.",
+    "soft_medium": {"light": 55, "normal": 75, "heavy": 120, "very_heavy": 160},
+    "hard_very_hard": {"light": 75, "normal": 95, "heavy": 150, "very_heavy": 180}
+  },
+  "standby_power_w": {
+    "_source": "WAW28620AU manual p.57 (technical data)",
+    "switched_off": 0.12,
+    "left_on": 0.43
+  },
+  "manual_guidance": [
+    {"topic": "sorting", "text": "Wash white and coloured items separately. Wash new coloured items separately the first time you wash them.", "source": "WAW28620AU manual p.28"},
+    {"topic": "stains", "text": "Remove or pre-treat stains while they are fresh. First dab with soapy water; do not rub. Then wash with the appropriate programme. Stubborn or dried-in stains can sometimes only be removed by washing several times.", "source": "WAW28620AU manual p.28"},
+    {"topic": "soiling", "text": "For light and normal soiling you can save energy with a lower washing temperature and the recommended detergent quantity. For heavy soiling use the temperature on the care label.", "source": "WAW28620AU manual p.29"},
+    {"topic": "delicates", "text": "Wash delicates in a laundry bag (tights, underwired bras, etc.). Close zips and button up covers. Empty pockets and remove metal items.", "source": "WAW28620AU manual p.28"},
+    {"topic": "wool", "text": "The Wool programme moves items very gently with long pauses to prevent shrinking. Use a detergent suitable for wool.", "source": "WGA254AXIN manual p.26"},
+    {"topic": "steam", "text": "The Steam programme is not suitable for outdoor clothing or items made from silk or wool.", "source": "WGA254AXIN manual p.27"},
+    {"topic": "drum_care", "text": "Run the drum clean/descale programme if you regularly wash at 40 C or lower.", "source": "WGA254AXIN manual p.27"}
+  ]
+}

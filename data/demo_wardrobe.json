@@ -1,0 +1,29 @@
+{
+  "_about": "Demo wardrobe loaded on first start and by 'Reset demo'. Photo garments were scanned by Gemini (see demo_scans.json) and then confirmed/edited by a person, as a real user would.",
+  "garments": [
+    {"id": "g-blue-shirt", "name": "Blue formal shirt", "category": "shirt", "fabric": "cotton", "colour": "blue", "stain": "none",
+     "image": "/static/samples/image_1.jpg", "source": "photo + confirmed", "confidence": 1.0, "value_inr": 1499},
+    {"id": "g-red-tee", "name": "Red T-shirt", "category": "t-shirt", "fabric": "cotton", "colour": "red", "stain": "none",
+     "image": "/static/samples/image_2.jpg", "source": "photo + confirmed", "confidence": 1.0, "value_inr": 599},
+    {"id": "g-yellow-tee", "name": "Yellow T-shirt", "category": "t-shirt", "fabric": "cotton", "colour": "yellow", "stain": "curry",
+     "image": "/static/samples/image_3.jpg", "source": "photo + confirmed", "confidence": 1.0, "value_inr": 499},
+    {"id": "g-green-shirt", "name": "Dark green shirt", "category": "shirt", "fabric": "cotton linen blend", "colour": "dark green", "stain": "none",
+     "image": "/static/samples/image_4.jpg", "source": "photo + confirmed", "confidence": 1.0, "value_inr": 1299},
+    {"id": "g-pink-shirt", "name": "Pink office shirt", "category": "shirt", "fabric": "cotton", "colour": "light pink", "stain": "none",
+     "image": "/static/samples/image_5.jpg", "source": "photo + confirmed", "confidence": 1.0, "value_inr": 1199},
+    {"id": "g-white-cloth", "name": "White cotton cloth (blood stain)", "category": "other", "fabric": "cotton", "colour": "white", "stain": "blood",
+     "image": "/static/samples/image_6.jpg", "source": "photo + confirmed", "confidence": 1.0, "value_inr": 300},
+    {"id": "g-white-shirt", "name": "White school shirt", "category": "shirt", "fabric": "100% cotton", "colour": "white", "stain": "sweat",
+     "label_max_temp_c": 60, "label_tumble_dry": "low", "label_iron": "high", "source": "typed", "value_inr": 450},
+    {"id": "g-merino", "name": "Merino wool sweater", "category": "sweater", "fabric": "100% merino wool", "colour": "navy", "stain": "none",
+     "label_hand_wash": true, "label_tumble_dry": "no", "label_iron": "low", "source": "typed", "value_inr": 3499},
+    {"id": "g-saree", "name": "Silk saree", "category": "saree", "fabric": "pure silk", "colour": "maroon with gold border", "stain": "none",
+     "label_dry_clean": "yes", "label_tumble_dry": "no", "source": "typed", "value_inr": 8500},
+    {"id": "g-jeans", "name": "Blue jeans", "category": "jeans", "fabric": "denim, 98% cotton 2% elastane", "colour": "indigo blue", "stain": "coffee",
+     "label_max_temp_c": 40, "source": "typed", "value_inr": 2199},
+    {"id": "g-gym", "name": "Gym T-shirt", "category": "t-shirt", "fabric": "polyester", "colour": "black", "stain": "sweat",
+     "label_tumble_dry": "no", "source": "typed", "value_inr": 799},
+    {"id": "g-onesie", "name": "Baby onesie", "category": "baby", "fabric": "organic cotton", "colour": "white", "stain": "milk",
+     "label_max_temp_c": 60, "source": "typed", "value_inr": 399}
+  ]
+}

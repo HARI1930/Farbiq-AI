@@ -1,0 +1,8 @@
+# Pinned to the versions this project was built and tested with.
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.14.4
+google-genai==3.6.1
+pyserial==3.5
+requests>=2.31   # only for bridge.py
