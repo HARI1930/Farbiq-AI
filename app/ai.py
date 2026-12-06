@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from .config import Settings
 
-log = logging.getLogger("threadsafe.ai")
+log = logging.getLogger("fabriq.ai")
 
 
 @dataclass

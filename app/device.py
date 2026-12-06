@@ -18,7 +18,7 @@ import time
 import urllib.request
 from dataclasses import dataclass, field
 
-log = logging.getLogger("threadsafe.device")
+log = logging.getLogger("fabriq.device")
 
 try:
     import serial  # pyserial
@@ -50,7 +50,7 @@ class Command:
 
 
 def serial_line(cmd: Command, legacy: bool) -> str:
-    """Wire format for USB. Legacy = the original firmware (CYCLE:/STOP:), new = threadsafe_twin v2."""
+    """Wire format for USB. Legacy = the original firmware (CYCLE:/STOP:), new = fabriq_twin v2."""
     a = cmd.args
     if legacy:
         if cmd.type == "start":

@@ -1,4 +1,4 @@
-/* ThreadSafe web app - vanilla JS, no build step. */
+/* Fabriq AI web app - vanilla JS, no build step. */
 "use strict";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -107,7 +107,7 @@ async function scanSample(name) {
   runScan(fd, `/static/samples/${name}`);
 }
 async function runScan(fd, img) {
-  $("#scanOut").innerHTML = `<div class="card scan-card"><img src="${esc(img)}" alt=""><div class="spinner"></div><div><b>Reading your photo…</b><br><small>The AI describes fabric, colour, stain and care label. ThreadSafe's rules decide the wash.</small></div></div>`;
+  $("#scanOut").innerHTML = `<div class="card scan-card"><img src="${esc(img)}" alt=""><div class="spinner"></div><div><b>Reading your photo…</b><br><small>The AI describes fabric, colour, stain and care label. Fabriq AI's rules decide the wash.</small></div></div>`;
   try {
     const r = await api("/api/scan", { method: "POST", body: fd });
     $("#scanOut").innerHTML = "";
@@ -171,7 +171,7 @@ function openGarment(g, prefill = {}, scan = null) {
     const u = scan.understood || {};
     const src = scan.source === "gemini" ? `Read by Gemini (${esc(scan.model)}, ${scan.seconds}s)` : `Saved AI answer for this sample (${esc(scan.model)}, ${esc(scan.recorded)}) - live AI was unavailable`;
     ai = `<b>${src}</b><br>${esc(scan.garment.observation || "")}<br>
-      ThreadSafe understood: <span class="chip">${esc(u.fabric_family)}</span><span class="chip">${esc(u.colour_group)}</span>${u.stain_family ? `<span class="chip bad">${esc(u.stain_family)} stain</span>` : ""}
+      Fabriq AI understood: <span class="chip">${esc(u.fabric_family)}</span><span class="chip">${esc(u.colour_group)}</span>${u.stain_family ? `<span class="chip bad">${esc(u.stain_family)} stain</span>` : ""}
       <br><small>AI's own confidence: ${Math.round((scan.garment.confidence || 0) * 100)}% (self-reported, not a measured accuracy).</small>
       ${u.needs_review ? `<br><b style="color:var(--warn)">Please check: ${esc((u.review_fields || []).join(", ") || "details")}</b>` : ""}`;
     for (const fld of u.review_fields || []) {
@@ -450,7 +450,7 @@ $("#settingsBtn").onclick = () => {
   else if (window.QRCode) new QRCode($("#qr"), { text: url, width: 120, height: 120, correctLevel: QRCode.CorrectLevel.M });
   else $("#qr").textContent = "QR unavailable offline";
   $$("#themeSeg button").forEach((b) => b.classList.toggle("on", b.dataset.theme === (document.documentElement.dataset.theme || "dark")));
-  $("#aboutLine").textContent = `ThreadSafe ${S.cfg.version} · AI: ${S.cfg.ai_available ? S.cfg.ai_models.join(" → ") : "off"} · data: Bosch manuals ${S.cfg.models.map((m) => m.manual).join(", ")}`;
+  $("#aboutLine").textContent = `Fabriq AI ${S.cfg.version} · AI: ${S.cfg.ai_available ? S.cfg.ai_models.join(" → ") : "off"} · data: Bosch manuals ${S.cfg.models.map((m) => m.manual).join(", ")}`;
   $("#settingsDlg").showModal();
 };
 $("#settingsClose").onclick = async () => {
@@ -474,12 +474,12 @@ $$("#themeSeg button").forEach((b) => b.onclick = () => {
   $$("#themeSeg button").forEach((x) => x.classList.toggle("on", x === b));
 });
 $("#machinePill").onclick = () => showTab("machine");
-$("#aiPill").onclick = () => toast(S.cfg.ai_available ? `Gemini connected (${S.cfg.ai_models[0]}). If it is busy, ThreadSafe falls back to the next model, then to offline answers.` : "AI is off: scans need typing and the advisor answers from the manual data only.");
+$("#aiPill").onclick = () => toast(S.cfg.ai_available ? `Gemini connected (${S.cfg.ai_models[0]}). If it is busy, Fabriq AI falls back to the next model, then to offline answers.` : "AI is off: scans need typing and the advisor answers from the manual data only.");
 
 /* ------------------------------------------------------------------- boot */
 async function boot() {
   try { S.cfg = await api("/api/config"); }
-  catch { document.querySelector("main").innerHTML = `<div class="card empty">Can't reach the ThreadSafe server. Check your connection and reload.</div>`; return; }
+  catch { document.querySelector("main").innerHTML = `<div class="card empty">Can't reach the Fabriq AI server. Check your connection and reload.</div>`; return; }
   $("#aiPill").classList.add(S.cfg.ai_available ? "on" : "off");
   $("#aiPill span").textContent = S.cfg.ai_available ? "AI live" : "AI offline";
   $("#samples").innerHTML = S.cfg.samples.map((n) => `<button title="Scan ${esc(n)}" data-s="${esc(n)}"><img src="/static/samples/${esc(n)}" alt="sample ${esc(n)}"></button>`).join("");

@@ -67,7 +67,7 @@ def get_settings() -> Settings:
     return Settings(
         data_dir=ROOT / "data",
         web_dir=ROOT / "web",
-        db_path=Path(_get("DB_PATH", str(ROOT / "threadsafe.db"))),
+        db_path=Path(_get("DB_PATH", str(ROOT / "fabriq.db"))),
         gemini_api_key=_get("GEMINI_API_KEY"),
         gemini_models=tuple(dict.fromkeys(models)),
         gemini_timeout_s=_float("GEMINI_TIMEOUT_S", 20.0),

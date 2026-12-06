@@ -1,4 +1,4 @@
-/* ThreadSafe design tokens. Dark is the default; light via <html data-theme="light">. */
+/* Fabriq AI design tokens. Dark is the default; light via <html data-theme="light">. */
 :root {
   --bg: #0a1016; --bg-2: #0e1720; --card: #111c26; --card-2: #16232f; --ink: #e8f0f5; --muted: #8ea3b3; --line: #1f2f3c;
   --brand: #2bb0dc; --brand-2: #5fd0f0; --brand-ink: #03131c; --accent: #ff3b4e; --ok: #2fd47f; --warn: #ffb547; --bad: #ff5d6c;

@@ -2,7 +2,7 @@
 # Render reads this when you choose New + > Blueprint. Secrets are entered in the Render dashboard, never here.
 services:
   - type: web
-    name: threadsafe
+    name: fabriq
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

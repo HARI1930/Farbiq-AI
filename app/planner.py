@@ -157,7 +157,7 @@ def plan(kb: Knowledge, garments: list[dict], model_id: str, water: str = "soft_
         if len(groups) > 1:
             notes.append(Rule("SEPARATE_LOADS", "Loads separated",
                               "Whites and colours, and wool/delicates, are washed in separate loads.",
-                              "WAW28620AU manual p.28 (sorting); ThreadSafe care policy", "manual"))
+                              "WAW28620AU manual p.28 (sorting); Fabriq AI care policy", "manual"))
         if choice["temp_c"] <= 40 and care_class == "regular":
             notes.append(Rule("DRUM_CARE", "Drum care tip",
                               "Washing at 40°C or lower regularly? Run the drum clean programme now and then.",
@@ -165,7 +165,7 @@ def plan(kb: Knowledge, garments: list[dict], model_id: str, water: str = "soft_
         if level == "heavy" and bumped:
             notes.append(Rule("SOIL_RAISED", "Soiling set to heavy",
                               "A grease or mud stain is in this load, so detergent is dosed for heavy soiling.",
-                              "ThreadSafe care policy; dosing guide WAW28620AU manual p.45", "advice"))
+                              "Fabriq AI care policy; dosing guide WAW28620AU manual p.45", "advice"))
 
         runs = _split_runs([g for g, _ in members], prog["max_load_kg"], kb)
         cons = choice["consumption"]

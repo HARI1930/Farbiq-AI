@@ -6,7 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY data ./data
 COPY web ./web
-ENV PORT=8000 DB_PATH=/tmp/threadsafe.db
+ENV PORT=8000 DB_PATH=/tmp/fabriq.db
 EXPOSE 8000
 # one worker: device state lives in memory
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --workers 1 --proxy-headers --forwarded-allow-ips=*"]

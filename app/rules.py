@@ -115,24 +115,24 @@ def garment_limits(kb: Knowledge, garment: dict) -> GarmentLimits:
     if family in ("wool", "silk", "viscose"):
         rules.append(Rule(f"{family.upper()}_LOCK", f"{family.title()} protection",
                           f"Capped at {max_temp}°C / {max_rpm} rpm. {fam['why']}",
-                          "ThreadSafe care policy (stricter than Bosch programme limits)", "safety"))
+                          "Fabriq AI care policy (stricter than Bosch programme limits)", "safety"))
     elif family == "unknown":
         rules.append(Rule("UNKNOWN_FABRIC", "Fabric not recognised",
                           f"Using gentle limits ({max_temp}°C / {max_rpm} rpm) until you confirm the fabric.",
-                          "ThreadSafe care policy", "safety"))
+                          "Fabriq AI care policy", "safety"))
     elif max_rpm < 1400:
         rules.append(Rule(f"{family.upper()}_SPIN", f"{family.title()} spin limit",
-                          f"Spin capped at {max_rpm} rpm. {fam['why']}", "ThreadSafe care policy", "safety"))
+                          f"Spin capped at {max_rpm} rpm. {fam['why']}", "Fabriq AI care policy", "safety"))
 
     if family == "cotton" and colour != "white" and max_temp > pol["coloured_cotton_max_temp_c"]:
         max_temp = pol["coloured_cotton_max_temp_c"]
         rules.append(Rule("COLOUR_FADE_GUARD", "Colour protection",
                           f"Coloured cotton capped at {max_temp}°C. {pol['coloured_cotton_why']}",
-                          "ThreadSafe care policy", "safety"))
+                          "Fabriq AI care policy", "safety"))
 
     if not colour_known:
         rules.append(Rule("UNKNOWN_COLOUR", "Colour not recognised",
-                          "Treated as a dark item so it never goes in with whites.", "ThreadSafe care policy", "safety"))
+                          "Treated as a dark item so it never goes in with whites.", "Fabriq AI care policy", "safety"))
 
     pretreat: list[str] = []
     soil_bump = None
@@ -140,8 +140,8 @@ def garment_limits(kb: Knowledge, garment: dict) -> GarmentLimits:
         max_temp = min(max_temp, UNKNOWN_STAIN_MAX_C)
         pretreat = ["Stain type not recognised: rinse with cold water and dab with soapy water, do not rub (WAW28620AU manual p.28)."]
         rules.append(Rule("UNKNOWN_STAIN_LOCK", "Unknown stain - cold wash",
-                          f"'{garment.get('stain')}' is not a stain type ThreadSafe knows, so the wash is capped at {UNKNOWN_STAIN_MAX_C}°C to avoid setting it.",
-                          "ThreadSafe care policy", "safety"))
+                          f"'{garment.get('stain')}' is not a stain type Fabriq AI knows, so the wash is capped at {UNKNOWN_STAIN_MAX_C}°C to avoid setting it.",
+                          "Fabriq AI care policy", "safety"))
     elif stain:
         spec = pol["stain_families"][stain]
         max_temp = min(max_temp, spec["max_temp_c"])

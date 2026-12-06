@@ -1,7 +1,7 @@
-// ThreadSafe service worker: caches the app shell so it opens instantly and installs as an app.
+// Fabriq AI service worker: caches the app shell so it opens instantly and installs as an app.
 // API calls always go to the network (live data must never be stale).
-const CACHE = "threadsafe-shell-v2.0.1";
-const SHELL = ["/", "/static/app.js?v=2.1.1", "/static/styles.css?v=2.1.1", "/manifest.webmanifest",
+const CACHE = "fabriq-shell-v2.0.1";
+const SHELL = ["/", "/static/app.js?v=2.2.0", "/static/styles.css?v=2.2.0", "/manifest.webmanifest",
   "/static/icons/icon-192.png", "/static/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

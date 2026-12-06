@@ -1,5 +1,5 @@
 {
-  "_about": "ThreadSafe care policy. These are NOT Bosch specifications. They are conservative care-practice rules applied on top of the manual limits. Where a policy is stricter than the manual, it says so. The rules engine in app/rules.py applies them deterministically - the AI never sets temperature or spin.",
+  "_about": "Fabriq AI care policy. These are NOT Bosch specifications. They are conservative care-practice rules applied on top of the manual limits. Where a policy is stricter than the manual, it says so. The rules engine in app/rules.py applies them deterministically - the AI never sets temperature or spin.",
 
   "fabric_families": {
     "wool":      {"keywords": ["wool", "merino", "cashmere", "alpaca", "mohair", "angora", "llama", "lambswool", "pashmina"],

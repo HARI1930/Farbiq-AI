@@ -1,6 +1,6 @@
 {
-  "name": "ThreadSafe - AI laundry care",
-  "short_name": "ThreadSafe",
+  "name": "Fabriq AI - smart laundry care",
+  "short_name": "Fabriq",
   "description": "Photograph clothes once, get a safe Bosch wash plan, see the water and energy you save, and control the washer.",
   "start_url": "/?source=app",
   "scope": "/",

@@ -16,7 +16,7 @@ from .ai import GeminiAI
 from .knowledge import Knowledge
 from .rules import garment_limits
 
-SYSTEM = """You are ThreadSafe, the Bosch laundry care advisor inside the user's washing-machine app.
+SYSTEM = """You are Fabriq AI, the Bosch laundry care advisor inside the user's washing-machine app.
 You talk like a helpful, practical expert: short, warm, specific to THEIR clothes. 2-6 sentences or a short list.
 Ground every fact in the CONTEXT below (Bosch manual data, the user's garments, the safety plan, machine state).
 Hard rules:
@@ -70,7 +70,7 @@ def safety_check(reply: str, plan: dict | None, garments_limits: list[int]) -> s
         temps += [int(t) for t in re.findall(r"(\d{2})\s?(?:°|deg|degrees)?\s?C\b", sentence)]
     too_hot = [t for t in temps if t > max(caps)]
     if too_hot:
-        return (f"Safety check: the reply mentions {max(too_hot)}°C, but ThreadSafe's plan caps your selected "
+        return (f"Safety check: the reply mentions {max(too_hot)}°C, but Fabriq AI's plan caps your selected "
                 f"clothes at {max(caps)}°C. Follow the plan.")
     return None
 
@@ -120,11 +120,11 @@ class Advisor:
             return "Treat stains while fresh: " + cite("stains")
         if any(w in q for w in ("together", "mix", "same load", "separate", "bleed", "colour", "color")):
             if plan and len(plan) > 1:
-                return ("Not all together. ThreadSafe split them into " + ", ".join(
+                return ("Not all together. Fabriq AI split them into " + ", ".join(
                     f"{p['load']} ({', '.join(p['garments'])})" for p in plan) + ". " + cite("sorting"))
             return cite("sorting")
         if any(w in q for w in ("wool", "sweater", "shrink", "cashmere")):
-            return cite("wool") + " ThreadSafe also caps wool at 30°C and 600 rpm (care policy, stricter than the manual)."
+            return cite("wool") + " Fabriq AI also caps wool at 30°C and 600 rpm (care policy, stricter than the manual)."
         if any(w in q for w in ("temperature", "temp", "hot", "cold", "degree", "°")):
             if plan:
                 return " ".join(f"{p['load']}: {p['programme']} at {p['temp_c']}°C (max allowed {p['max_temp_c']}°C)."
@@ -134,13 +134,13 @@ class Advisor:
             return ("Example dosing printed in the WAW28620AU manual (p.45) for soft/medium water: light 55 ml, normal 75 ml, "
                     "heavy 120 ml, very heavy 160 ml. Hard water: 75 / 95 / 150 / 180 ml. Follow your detergent's own label.")
         if any(w in q for w in ("dry", "iron", "tumble")):
-            return "Check each garment's care label. ThreadSafe shows drying and ironing advice per garment in the plan, taken from the label when it was scanned."
+            return "Check each garment's care label. Fabriq AI shows drying and ironing advice per garment in the plan, taken from the label when it was scanned."
         if any(w in q for w in ("save", "saving", "energy", "water", "bill", "cost")):
             if plan:
                 return "Savings for this plan vs " + str(ctx.get("baseline")) + ": " + "; ".join(
                     f"{p['load']}: {p['savings_vs_baseline']}" for p in plan if p.get("savings_vs_baseline")) + \
                     ". Figures are the manual's rated-load consumption values."
-            return "Plan a load first - ThreadSafe then compares it with your usual programme using the manual's consumption table."
+            return "Plan a load first - Fabriq AI then compares it with your usual programme using the manual's consumption table."
         if plan:
             return "Your plan: " + " ".join(f"{p['load']} -> {p['programme']} {p['temp_c']}°C, {p['spin_rpm']} rpm." for p in plan)
         return ("I'm offline right now, so I can answer from the Bosch manual data only. Ask about stains, mixing colours, "

@@ -1,4 +1,4 @@
-"""ThreadSafe API + web app.  Run:  python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"""
+"""Fabriq AI API + web app.  Run:  python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"""
 from __future__ import annotations
 
 import asyncio
@@ -27,7 +27,7 @@ from .store import Wardrobe
 from .vision import CATEGORIES, VisionService
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s")
-log = logging.getLogger("threadsafe")
+log = logging.getLogger("fabriq")
 
 MAX_UPLOAD = 8 * 1024 * 1024
 AI_CALLS_PER_10_MIN = 30           # per visitor; keeps a public demo link affordable
@@ -114,12 +114,12 @@ def create_app() -> FastAPI:
     async def lifespan(_: FastAPI):
         if wardrobe.count() == 0:
             seed_demo()
-        log.info("ThreadSafe %s | AI=%s (%s) | USB=%s | Wi-Fi=%s | garments=%d", __version__, ai.available,
+        log.info("Fabriq AI %s | AI=%s (%s) | USB=%s | Wi-Fi=%s | garments=%d", __version__, ai.available,
                  ",".join(cfg.gemini_models), cfg.serial_port or "-", cfg.nodemcu_ip or "-", wardrobe.count())
         yield
         hub.close()
 
-    app = FastAPI(title="ThreadSafe - Bosch laundry care advisor", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="Fabriq AI - Bosch laundry care advisor", version=__version__, lifespan=lifespan)
 
     hits: dict[str, list[float]] = {}
 

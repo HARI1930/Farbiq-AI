@@ -1,4 +1,4 @@
-# ThreadSafe - AI laundry care (cloud copy)
+# Fabriq AI - smart laundry care (cloud copy)
 
 Photograph clothes once, get a safe Bosch wash plan grounded in the washer's manual, see the water
 and energy saved, ask the live care advisor, and control the washer twin from any device.
